@@ -1,7 +1,7 @@
 import * as i0 from '@angular/core';
-import { InjectionToken, inject, Injectable, APP_INITIALIZER, makeEnvironmentProviders, NgModule } from '@angular/core';
+import { InjectionToken, inject, Inject, Injectable, APP_INITIALIZER, makeEnvironmentProviders, NgModule } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { getKeyFromModel } from '@briebug/ngrx-auto-entity';
+import { getKeyFromModel, ɵNAE_UNDEFINED as _NAE_UNDEFINED } from '@briebug/ngrx-auto-entity';
 import { retry, of, from, first, switchMap, noop } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -42,9 +42,13 @@ const resolveRetryCriteria = (obs, retryCriteria, defaultCriteria) => retryCrite
     : obs;
 
 class EntityService {
-    constructor() {
-        this.http = inject(HttpClient);
-        this.config = inject(AUTO_ENTITY_CONFIG);
+    constructor(
+    // eslint-disable-next-line @angular-eslint/prefer-inject
+    http = inject(HttpClient), 
+    // eslint-disable-next-line @angular-eslint/prefer-inject
+    config = inject(AUTO_ENTITY_CONFIG)) {
+        this.http = http;
+        this.config = config;
     }
     getUrlPrefix(operation, info, criteria) {
         return typeof this.config.urlPrefix === 'string' ? of(this.config.urlPrefix) : from(this.config.urlPrefix(operation, info, criteria));
@@ -95,12 +99,18 @@ class EntityService {
         //  This seems like a somewhat odd REST API pattern.
         return this.buildUrl('deleteManyByKeys', entityInfo, criteria).pipe(switchMap(url => this.http.delete(url, { body: { keys } })), map(() => keys));
     }
-    /** @nocollapse */ static { this.ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "20.3.16", ngImport: i0, type: EntityService, deps: [], target: i0.ɵɵFactoryTarget.Injectable }); }
+    /** @nocollapse */ static { this.ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "20.3.16", ngImport: i0, type: EntityService, deps: [{ token: _NAE_UNDEFINED }, { token: _NAE_UNDEFINED }], target: i0.ɵɵFactoryTarget.Injectable }); }
     /** @nocollapse */ static { this.ɵprov = i0.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "20.3.16", ngImport: i0, type: EntityService }); }
 }
 i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "20.3.16", ngImport: i0, type: EntityService, decorators: [{
             type: Injectable
-        }] });
+        }], ctorParameters: () => [{ type: undefined, decorators: [{
+                    type: Inject,
+                    args: [_NAE_UNDEFINED]
+                }] }, { type: undefined, decorators: [{
+                    type: Inject,
+                    args: [_NAE_UNDEFINED]
+                }] }] });
 
 /** @internal */
 function _assertHttpClientProvided() {

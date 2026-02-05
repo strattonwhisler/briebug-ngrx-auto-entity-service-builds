@@ -2,6 +2,7 @@ import * as i0 from '@angular/core';
 import { ModuleWithProviders, EnvironmentProviders } from '@angular/core';
 import { IEntityInfo, IAutoEntityService, EntityIdentity } from '@briebug/ngrx-auto-entity';
 import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 interface EntityCriteria {
     parents?: EntityParent;
@@ -119,6 +120,9 @@ declare function provideAutoEntityService(config: AutoEntityServiceConfig | (() 
 declare class EntityService implements IAutoEntityService<any> {
     private readonly http;
     private readonly config;
+    /** @deprecated Use the empty constructor instead */
+    constructor(http: HttpClient, config: AutoEntityServiceConfig);
+    constructor();
     protected getUrlPrefix(operation: string, info: IEntityInfo, criteria?: EntityCriteria): Observable<string>;
     protected buildUrl(operation: string, info: IEntityInfo, criteria?: EntityCriteria, key?: string | number): Observable<string>;
     load(entityInfo: IEntityInfo, key: any, criteria?: EntityCriteria): Observable<any>;
